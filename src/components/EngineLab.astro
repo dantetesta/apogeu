@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import '../styles/engine-lab.css';
+interface EnginePart {
+  id: string;
+  name: string;
+  description: string;
+  features: string[];
+  source: string;
+}
+interface Props { parts: EnginePart[]; vehicleParts: EnginePart[] }
+const { parts, vehicleParts } = Astro.props;
+const allParts = [...parts,...vehicleParts];
+const initial = parts[0];
+const serial = (index: number) => String(index + 1).padStart(2, '0');
+---
+<section class="engine-lab" id="motor" aria-labelledby="engine-heading">
+  <div class="wrap">
+    <div class="engine-heading">
+      <div>
+        <div class="eyebrow"><i></i> ENGENHARIA / APOLLO</div>
+        <h2 id="engine-heading">Anatomia do Saturn V<span>.</span></h2>
+      </div>
+      <p>Separe os estágios do foguete ou examine um dos cinco motores F-1 da sua base. Gire o modelo e selecione um conjunto para conhecer sua função.</p>
+    </div>
+    <div class="model-picker" role="group" aria-label="Modelo em exposição">
+      <button type="button" data-engine-model="engine" aria-pressed="true">Motor F-1</button>
+      <button type="button" data-engine-model="rocket" aria-pressed="false">Saturn V completo</button>
+    </div>
+    <div class="engine-workbench">
+      <div class="engine-view">
+        <div class="engine-scene">
+          <div id="engine-stage" aria-label="Modelo tridimensional interativo do motor F-1"></div>
+          <div class="engine-markers">
+            {allParts.map((part, i) => (
+              <button type="button" data-engine-marker={part.id} aria-label={`Selecionar ${part.name}`} aria-pressed={i === 0} hidden>{serial(i % parts.length)}</button>
+            ))}
+          </div>
+          <p id="engine-status" class="engine-status" role="status">Carregando a vista 3D…</p>
+          <span class="engine-drag" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 4a8 8 0 0 1 11 8m-3-3 3 3 3-3M15 20A8 8 0 0 1 4 12m3 3-3-3-3 3"/></svg>
+            Arraste para girar
+          </span>
+        </div>
+        <div class="engine-tools">
+          <button type="button" class="primary" id="engine-toggle" aria-controls="engine-stage"><Icon name="layers" size={16}/> <span data-toggle-label>Explodir vista</span></button>
+          <div class="engine-slider">
+            <div><label for="engine-range">Separação das peças</label><output id="engine-percent" for="engine-range">0%</output></div>
+            <input type="range" id="engine-range" min="0" max="100" step="1" value="0" aria-controls="engine-stage"/>
+          </div>
+        </div>
+      </div>
+      <div class="engine-inspector">
+        <div class="engine-inspector-title"><h3>Componentes</h3><span id="part-total">{String(parts.length).padStart(2, '0')}</span></div>
+        <div class="engine-parts" role="group" aria-label="Selecionar componente">
+          {allParts.map((part, i) => <button type="button" data-engine-part={part.id} hidden={i >= parts.length} aria-pressed={i === 0} aria-controls="engine-part-details"><span>{serial(i % parts.length)}</span><strong>{part.name}</strong><Icon name="chevron" size={12}/></button>)}
+        </div>
+        <div class="engine-part-details" id="engine-part-details" aria-live="polite" aria-atomic="true">
+          <div class="engine-part-index">PEÇA <span id="part-index">01</span></div>
+          <h4 id="part-title">{initial.name}</h4>
+          <p id="part-description">{initial.description}</p>
+          <ul id="part-features">{initial.features.map(feature => <li>{feature}</li>)}</ul>
+        </div>
+        <button type="button" id="inspect-piece" aria-controls="engine-stage" aria-pressed="false"><Icon name="external" size={13}/><span>Examinar peça</span></button>
+        <a id="engine-source" href={initial.source} target="_blank" rel="noreferrer">Referência NASA <Icon name="external" size={12}/></a>
+      </div>
+    </div>
+  </div>
+</section>

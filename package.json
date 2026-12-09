@@ -1,0 +1,21 @@
+{
+  "name": "apogeu",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^6.4.8",
+    "three": "^0.187.0"
+  }
+}

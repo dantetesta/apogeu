@@ -1,0 +1,35 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import EngineLab from '../components/EngineLab.astro';
+import {parts,vehicleParts} from '../data/engine-parts.js';
+import { vehicles } from '../data/vehicles.js';
+const stats = [['height','ALTURA','110,6','m'],['thrust','EMPUXO','33,4','MN'],['layers','ESTÁGIOS','03',''],['calendar','PRIMEIRO VOO','1967','']];
+---
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#090b10"/><meta name="description" content="Explore o arquivo espacial da NASA e acompanhe o lançamento do Saturn V em uma experiência interativa em 3D."/><title>Apogeu — Arquivo espacial</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='16' stroke='%23ff503a' stroke-width='5' fill='none'/%3E%3Cpath d='M4 43 46 6' stroke='%23ff503a' stroke-width='5'/%3E%3C/svg%3E"/></head>
+<body><header><div class="wrap header-in"><a class="brand" href="#inicio" aria-label="Apogeu, início"><Mark/>APOGEU</a><span class="brand-sub">ARQUIVO<br/>ESPACIAL</span>
+<nav aria-label="Navegação principal"><a class="active" href="#inicio">Início</a><a href="#motor">Anatomia</a><a href="#arquivo">Foguetes</a><button data-about>Sobre</button></nav>
+<button class="sound" id="sound" aria-pressed="false"><Icon name="sound" size={16}/><span>Som desligado</span></button></div></header>
+<main><section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-art"><div class="cloudscape"></div><div class="hero-image" data-frame="0"></div><div id="stage" class="hero-stage" role="img" aria-label="Animação 3D do lançamento do Saturn V"></div><div class="shading"></div></div><div class="hero-grain"></div>
+<div class="wrap hero-layout"><div class="hero-copy"><div class="eyebrow light"><i></i> MISSÃO EM DESTAQUE</div><h1 id="hero-title">SATURN V<span>.</span></h1>
+<div class="mission-code">APOLLO 11 <b>/</b> 16 JUL 1969</div>
+<p>O foguete que levou a humanidade à Lua. Acompanhe a decolagem, a separação dos estágios e a saída da nave Apollo em 3D.</p>
+<div class="hero-actions"><button class="primary" id="launch"><span class="playback-icon" aria-hidden="true"></span><span id="playback-label">Iniciar lançamento</span></button><button class="text-btn" data-vehicle="0">Ficha técnica <Icon name="external" size={14}/></button></div></div>
+<button type="button" id="skip-stage" hidden>Próxima etapa <span aria-hidden="true">»</span></button><div class="frame-mark" aria-hidden="true"><span></span></div><div class="hero-caption"><span class="cross">+</span><span id="caption"><span id="timecode">SIMULAÇÃO 3D</span><span id="phase">PLATAFORMA 39A</span></span></div>
+<div class="hero-footer"><div class="hero-index"><span id="frame-number">01</span><i></i><span id="frame-total">04</span></div><div class="picture-controls"><button id="prev" aria-label="Cena anterior"><Icon name="chevron" size={13}/></button><button id="next" aria-label="Próxima cena"><Icon name="chevron" size={13}/></button></div><button id="restart" title="Reiniciar a contagem regressiva" aria-label="Reiniciar a contagem regressiva" hidden><Icon name="restart" size={14}/></button></div></div>
+</section>
+<section class="stats" aria-label="Dados técnicos do Saturn V"><div class="wrap stats-in">{stats.map(([icon,label,value,unit])=><div class="stat"><div class="stat-icon"><Icon name={icon} size={22}/></div><div><span class="stat-label">{label}</span><strong>{value}<small>{unit}</small></strong></div></div>)}</div></section>
+<EngineLab parts={parts} vehicleParts={vehicleParts}/>
+<section class="archive wrap" id="arquivo"><div class="archive-head"><div><div class="eyebrow"><i></i> ACERVO NASA</div><h2>Arquivo de foguetes<span>.</span></h2></div><span class="records"><b></b> 03 REGISTROS</span></div>
+<div class="cards">{vehicles.map((v,i)=><button class="card" data-vehicle={i}><img src={'./images/'+v.img+'.webp'} alt="" loading="lazy"/><span class="card-wash"></span><span class="card-code">ARQ — {v.id}</span><span class="card-arrow"><Icon name="external" size={16}/></span><span class="card-content"><span class="card-program">{v.program} <i>/</i> {v.year}</span><strong>{v.name}</strong></span></button>)}</div></section></main>
+<footer><div class="wrap"><span class="brand"><Mark/>APOGEU</span><span>Imagens de arquivo · NASA</span><button data-about>Sobre o projeto <Icon name="external" size={12}/></button></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-box"><button class="close" data-close aria-label="Fechar"><Icon name="close"/></button><img class="detail-image" alt="" id="detail-image"/><div class="detail-content"><div class="eyebrow"><i></i><span id="detail-label"></span></div><h2 id="detail-title"></h2><p id="detail-copy"></p><dl id="detail-facts"></dl><a class="text-btn" id="detail-source" target="_blank" rel="noreferrer">Consultar a NASA <Icon name="external" size={13}/></a></div></div></dialog>
+<dialog id="about" aria-labelledby="about-title"><div class="about-box"><button class="close" data-close aria-label="Fechar"><Icon name="close"/></button><div class="eyebrow"><i></i> APOGEU</div><h2 id="about-title">Sobre o arquivo<span>.</span></h2><p>Um arquivo independente em português sobre os veículos que marcaram a exploração espacial. As fotografias pertencem ao acervo da NASA. O lançamento e a vista explodida são recriações artísticas dos principais conjuntos.</p><p>O áudio combina as comunicações históricas da Apollo 11 com uma gravação de campo da Artemis II na plataforma 39B, captada por Lorne Mathre para a NASA.</p><div class="audio-credits"><a href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18" target="_blank" rel="noreferrer">Cronologia da missão ↗</a><a href="https://www.apollojournals.org/afj/ap11fj/01launch.html" target="_blank" rel="noreferrer">Áudio da Apollo 11 ↗</a><a href="https://images.nasa.gov/details/KSC-20260401-AU-LMM01-0001-Artemis_II_Live_Launch_Coverage_Pad_CS1" target="_blank" rel="noreferrer">Som da plataforma ↗</a></div><a class="text-btn" href="https://images.nasa.gov/" target="_blank" rel="noreferrer">Visitar o acervo da NASA <Icon name="external" size={13}/></a></div></dialog>
+<script src="../scripts/app.js"></script></body></html>
